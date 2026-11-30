@@ -53,19 +53,13 @@ function Block-Tool {
 $rawInput = [Console]::In.ReadToEnd()
 $hookInput = $rawInput | ConvertFrom-Json
 
-$toolName = $hookInput.tool_name
+$toolName = [string]$hookInput.tool_name
 
-# Only check Bash commands
-if ($toolName -ne 'Bash') { exit 0 }
+# Only check shell commands: Bash and PowerShell tools (possibly prefixed by a host, e.g. mcp__x__y_Bash)
+if ($toolName -notmatch '(^|_)(Bash|PowerShell)$') { exit 0 }
 
 $command = $hookInput.tool_input.command
 if (-not $command) { exit 0 }
-
-# Check if command contains git
-if ($command -notmatch '\bgit\b') {
-    Write-Log "SKIP: no git command"
-    exit 0
-}
 
 # Load allowlist from .git-safe config
 $allowed = @()
@@ -102,6 +96,72 @@ function Test-Allowed {
         }
     }
     return $false
+}
+
+# --- Risky recursive deletes (Bash and PowerShell) ---
+# See: https://github.com/anthropics/claude-code/issues/112156 (empty $T turned "$T/c" into /c and wiped C:)
+
+# Cette methode permet de dire si un argument de suppression designe une racine (disque, /, profil, ~, ..)
+# lorsqu'il est ecrit en dur : ces cibles restent bloquees meme avec une allowlist.
+function Test-RootTarget {
+    param([string]$Token)
+    $t = $Token.Trim().TrimEnd(')', '}', ',')
+    if (-not $t) { return $false }
+    $patterns = @(
+        '^[\\/]+\*?$',                                   # /  \  /*
+        '^/[a-zA-Z]/?\*?$',                              # /c  /c/  /c/*   (Git Bash drive)
+        '^/mnt/[a-zA-Z]/?\*?$',                          # /mnt/c
+        '^[a-zA-Z]:[\\/]*\*?$',                          # C:  C:\  C:/  C:\*
+        '^~[\\/]*\*?$',                                  # ~  ~/  ~/*
+        '^\.\.[\\/]*\*?$',                               # ..  ../
+        '^([a-zA-Z]:|/[a-zA-Z])?[\\/]+users([\\/]+[^\\/*]+)?[\\/]*\*?$'  # C:\Users, C:\Users\me, /c/Users/me
+    )
+    foreach ($p in $patterns) { if ($t -match $p) { return $true } }
+    return $false
+}
+
+# Cette methode permet de trouver, segment par segment, une suppression recursive (rm -r, Remove-Item -Recurse,
+# rd /s, rmtree...) dont la cible contient une variable non gardee ou une racine ; renvoie 'root', 'variable' ou $null.
+function Get-RiskyDelete {
+    param([string]$Command)
+    $verdict = $null
+    foreach ($seg in ($Command -split '&&|\|\||;|\||\r?\n')) {
+        $s = $seg.Trim() -replace '(^|\s)cmd(\.exe)?\s+/[cCkK](\s|$)', ' '
+        $isShellDelete = $s -match '(^|[\s(&{])(sudo\s+)?(rm|Remove-Item|ri|del|erase|rmdir|rd)(\.exe)?(\s|$)'
+        $isRecursive = ($s -cmatch '\s-[rRfvidI]*[rR][rRfvidI]*(\s|$)') -or
+                       ($s -match '\s--recursive\b') -or
+                       ($s -match '\s-r(e(c(u(r(s(e)?)?)?)?)?)?(\s|:|$)') -or
+                       ($s -match '\s/s(\s|$)')
+        $isCodeDelete = $s -match 'rmtree\s*\(|rimraf|Directory\]::Delete\s*\(|recursive\s*[:=]\s*(true|True)'
+        if (-not (($isShellDelete -and $isRecursive) -or $isCodeDelete)) { continue }
+
+        # Variable in the target: $X, ${X}, $env:X, $(...), %X% -- but ${X:?msg} (fails when empty) is safe
+        $unguarded = $s -replace '\$\{[A-Za-z_]\w*:\?[^}]*\}', '' -replace '\$(true|false|null)\b', ''
+        $hasVar = $unguarded -match '\$[\w{(]|%\w+%'
+
+        # Literal root targets
+        $tokens = ($s -replace '["'']', ' ') -split '[\s,]+' | Where-Object { $_ -and $_ -notmatch '^-' }
+        if ($s -match '(^|\s)(rmdir|rd)(\.exe)?\s') { $tokens = $tokens | Where-Object { $_ -notmatch '^/[sSqQ]$' } }
+        foreach ($tok in $tokens) {
+            if (Test-RootTarget $tok) { return 'root' }
+        }
+        if ($hasVar) { $verdict = 'variable' }
+    }
+    return $verdict
+}
+
+$risky = Get-RiskyDelete $command
+if ($risky -eq 'root') {
+    Block-Tool "git-safe: recursive delete targeting a drive root, /, ~, .. or a user profile. This is blocked even with an allowlist. Suggestion: Target the exact subfolder with a literal absolute path."
+}
+if ($risky -eq 'variable' -and -not (Test-Allowed 'rm -r variable')) {
+    Block-Tool "git-safe: recursive delete whose path contains a variable. If the variable is empty, the path collapses to a drive root (see claude-code issue #112156). Suggestion: Write the literal absolute path, or in Bash use `${VAR:?}` so an empty variable aborts the command. Add 'allow: rm -r variable' to .git-safe only if you understand the risk."
+}
+
+# Check if command contains git
+if ($command -notmatch '\bgit\b') {
+    Write-Log "SKIP: no git command"
+    exit 0
 }
 
 # --- Destructive operation checks ---

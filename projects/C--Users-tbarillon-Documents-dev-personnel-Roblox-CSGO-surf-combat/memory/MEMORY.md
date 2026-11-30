@@ -3,10 +3,26 @@
 - [DA : prototyper dans le moteur](ui-prototyper-dans-le-moteur.md) — écrans du jeu : vrais assets dans Roblox plutôt que maquettes HTML, voir `docs/ui.md`
 - [Report = ne pas agir](report-differe-ne-pas-agir.md) — « si il faut on fera X » : X est reporté, ne pas l'implémenter
 - [Dizzy : retour sur la v1](dizzy-map-retour-v1.md) — seconde map : v1 trop petite (viser 1,5 à 2x plus grand) et pleine de trous, abandonnée
-- [Rojo : vérifier la connexion](rojo-verifier-connexion.md) — tester les connexions TCP au port avant de demander un Disconnect
+- [Rojo : vérifier la connexion](rojo-verifier-connexion.md) — contrôle TCP du port avant Disconnect ou réécriture de .rbxm ; le .pid est celui du pwsh
 - [DA : composer, pas empiler](da-composer-pas-empiler.md) — scènes : références + planche Blender validée avant Roblox, pas de primitives empilées
 - [Dizzy : pas d'identique](dizzy-libre-par-rapport-reference.md) — habillage et détails de Dizzy libres, pas besoin de coller à ar_dizzy
 - [Strafe = air strafe](strafe-veut-dire-air-strafe.md) — « strafe » = gagner de la vitesse en l'air (avec le bhop), pas le pas de côté ADAD
 - [Modèles et skins : Blender](modeles-skins-blender-pas-threejs.md) — plus d'aperçus three.js ni de planche 2D pour créer un modèle (essai jeté le 2026-11-10)
 - [Planche : rendu rapide](planche-rendu-rapide.md) — planches Blender en Workbench (secondes), pas EEVEE (30+ min sur ce poste)
 - [Animations : jamais sans référence](animation-sans-reference-interdit.md) — pas de vidéo de l'arme exacte : prendre l'arme CS:GO la plus proche, une planche n'est pas une référence
+- [Skins : des vrais, pas des motifs](skins-vrais-pas-patterns.md) — les 6 skins générés par script sont à refaire en vrais skins, ne pas juste les porter
+- [Intégrer, pas bricoler](integrer-pas-bricoler.md) — « voir en jeu » = brancher catalogue/équipement/rendu, pas un aperçu posé à la main dans Studio
+- [Rôles : mainteneur et client](roles-mainteneur-et-client.md) — Claude seul mainteneur du code ; l'utilisateur ne fait que des retours fonctionnels en jeu
+- [Skins : ordonné, pas aléatoire](skins-motif-ordonne-pas-aleatoire.md) — motif graphique régulier (ÉMAIL) gardé ; lamelles/fissures au hasard = « griffures », rejetées
+- [Skins illustrés : brief + IA externe](skins-illustres-brief-ia-externe.md) — exceptionnels/légendaires : gabarit + brief (technique d'artisan, pas de néon), illustration rapportée d'une autre IA ; haute rareté = dessin qui couvre toute l'arme, pas de fond noir
+- [Promo TikTok : qui fait quoi](promo-tiktok-workflow.md) — utilisateur tourne sur un autre PC d'après ma liste de plans, je monte, il publie (pas d'API)
+- [Déléguer une implémentation : thread T3](deleguer-implementation-en-thread.md) — implémentation = t3_thread_launch, delegate_task seulement pour recherche/revue
+- [Effets de tir : favoriser la 3D](effets-tir-favoriser-3d.md) — VFX : objets en Parts néon / modèle en volume, pas en sprite plat (« sinon c'est moche ») ; planche externe, comparer vue du tireur et de côté
+- [Rushes : vue du joueur](rushes-vue-joueur-pas-3e-personne.md) — enregistreur de partie #582 : POV seulement, plans en 3e personne jugés mauvais
+- [Tenues : agents façon CS](tenues-personnage-direction.md) — skins perso #521 : cagoule/gilet, casque/lunettes en blocs Roblox (recadrage 18/11) ; corps-en-matière = méprise sauf MERCURE ; jamais une recoloration de MERCURE
+- [Maps : place pour le bhop](maps-place-pour-le-bhop.md) — longues lignes droites libres, décor contre les murs, ombres fines coupées (Radoub ×1,4, 20/11)
+- [Son des rushes : non résolu](son-rushes-rejeu-non-resolu.md) — « micro qui sature » toujours entendu après la correction #601 ; l'utilisateur fournira ses propres parties filmées
+- [TikTok : pas d'incrustation](tiktok-pas-d-incrustation-hud.md) — recadrage vertical : ne pas remonter vitesse/kill feed par-dessus le jeu, « trop moche »
+- [Rushes verticaux : portrait + viseur](rushes-verticaux-portrait-viseur.md) — TikTok depuis une partie F8 rejouée : écran en portrait le temps du tournage, MatchReplayHud = aim
+- [Caisses à thème](caisses-a-theme.md) — FILM par arme d'abord (#631) ; illustrés / motifs plus tard, reporté
+- [Skins : pas de texture seule](skins-texture-seule-plate.md) — grain uniforme peu contrasté (GALUCHAT) et bois photo (RONCE) rejetés ; motif graphique + contraste net, même en commun

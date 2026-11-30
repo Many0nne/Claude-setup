@@ -1,2 +1,3 @@
 - [POC indexation réseau](poc-indexation-reseau.md) — périmètre, poste, dépôt GitHub, dossier de départ, data/ hors git
-- [Doc du POC à ma charge](doc-poc-a-ma-charge.md) — tenir la doc à jour d'office à chaque décision
+- [Responsable du POC](doc-poc-a-ma-charge.md) — doc à jour d'office, merge de mes PR, issues et corrections sans demander
+- [VM d'indexation](vm-indexation.md) — STN-SRV-APP-02 (Server 2022, 2 vCPU 8 Go), droits AD de l'utilisateur, plan de mise en place

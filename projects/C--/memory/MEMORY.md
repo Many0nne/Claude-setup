@@ -1,0 +1,3 @@
+- [Objectif Akajoule](user-akajoule-objectif.md) — dev IA en master chez Akajoule (BE énergie), vise une prolongation via des POC IA/process
+- [Notes Akajoule dans Obsidian](reference-obsidian-akajoule.md) — dossier `Akajoule - Process et IA` du coffre, point d'entrée et conventions
+- [Claude ou Swiftask chez Akajoule](project-akajoule-claude-vs-swiftask.md) — dev → Claude, reste de l'entreprise → Swiftask (agents planifiés inclus)

@@ -1,0 +1,7 @@
+- [Follow the reference games closely](follow-reference-games-closely.md) — v0.2 rejected for inventing its own style; copy refs' look, UI, loop
+- [Shared Studio place](studio-single-instance-sequential-tasks.md) — one place, lock + autoconnect merged; max 2 Studio tasks; feedback lots A/B/C (2026-11-20)
+- [Sprint mode](sprint-mode-no-tester-wait.md) — 2026-11-21: self-verify in Studio, release lock, merge on green CI, add « Pour la sprint review »
+- [Threads, not sub-agents](threads-not-subagents.md) — "favoriser les threads" = t3_thread_launch top-level, not delegate_task
+- [Sprint review workflow](sprint-review-workflow.md) — no per-task play tests; user plays main at sprint review with change list since tag review/<n>
+- [No --auto merge](no-auto-merge-flag.md) — no required checks: --auto merges instantly; wait for CI, then merge
+- [Store art: bacon hair](store-art-bacon-hair.md) — icon/thumbnails: real 3D bacon-hair avatar in Studio scenes; ChatGPT cutouts rejected (2026-11-23)

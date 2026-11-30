@@ -1,0 +1,1 @@
+- [Étude de marché Roblox](roblox-market-research.md) — objectif, outils de collecte/analyse, état au 2026-11-19, notes dans Obsidian « Jeu Roblox »

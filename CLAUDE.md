@@ -1,6 +1,16 @@
 # RTK (Rust Token Killer)
 
-Rappel : préfixer les commandes shell par `rtk`, y compris dans les chaînes `&&`. Sans filtre dédié, la commande passe telle quelle.
+RTK s'utilise en **liste blanche** : seulement là où il fait gagner sans risque de fausser la sortie, c'est-à-dire
+tests (`pytest`, `manage.py test`, `vitest`, `jest`, `playwright`), lint/types (`tsc`, `eslint`, `ruff`, `mypy`), builds
+(`npm`, `pnpm`, `cargo`), `git`, `gh`, `docker` (logs, ps). Partout ailleurs, commande brute, sans `rtk` (recherche, lecture,
+comptage, `curl`, scans de sécurité, sorties qu'on compte ou qu'on parse).
+Le hook `rtk hook claude` réécrit aussi les commandes tout seul : les commandes hors liste sont exclues dans
+`%APPDATA%\rtk\config.toml` (`[hooks] exclude_commands`).
+**Dès que RTK fausse une sortie** (vide, tronquée, contraire au code de retour) : relancer en `rtk bypass <cmd>`, ajouter
+la commande à `exclude_commands` et noter le cas ci-dessous (date, commande, symptôme).
+Cas rencontrés :
+- 2026-11-30 : `rtk rg -l … | wc -l` → 0 alors que plus de 300 fichiers correspondaient (scan de secrets). `rg`, `grep`, `find`, `ls`,
+  `cat`, `head`, `tail`, `wc`, `du`, `curl`, `env`, `tree` exclus.
 
 ## Behavioral Rules
 
@@ -31,7 +41,7 @@ Rubrique vide : écrire « rien ». Pas pour les questions/réponses courtes.
 1. Créer un worktree pour la tâche, avec sa stack (script `scripts/*worktree*.ps1` du projet s'il existe, sinon `git worktree add`) ; y travailler exclusivement.
 2. Implémenter (règles d'exploration et de questions ci-dessus).
 3. Besoin de mon avis (UX, UI, rendu) : me fournir un environnement prêt (URL de la stack du worktree, identifiants de test, scénario : étapes et quoi observer) et attendre mon retour.
-4. Fonctionnement vérifié : commit, push, PR vers la branche d'intégration du projet avec `Closes #<n>` si une issue est liée, puis fermer le thread (T3 : `t3_thread_organize` `settle`).
+4. Fonctionnement vérifié : commit, push, PR vers la branche d'intégration du projet avec `Closes #<n>` si une issue est liée. Revue : si le `CLAUDE.md` du projet prévoit sa propre review (ex. NOP : label `review-claude` sur la PR, pas de review locale), suivre le projet. Sinon, `/code-review` sur la branche, au niveau choisi selon le risque : `low` pour un changement petit et mécanique (doc, config, renommage), `medium` par défaut, `high` pour une logique touchant plusieurs modules, la sécurité, des données ou de la concurrence ; corriger les bugs confirmés, pousser. Puis fermer le thread (T3 : `t3_thread_organize` `settle`).
 5. Pas de merge sans ordre explicite. Sur ordre : merger, puis supprimer le worktree, sa stack et la branche locale.
 6. Nettoyage auto : thread fermé → stack arrêtée ; PR mergée (ou fermée) → worktree et stack supprimés, plus la branche locale si la PR est mergée. Fermer ou archiver un thread ne supprime jamais rien à lui seul.
 Si le projet n'est pas équipé (pas de script worktree, pas de nettoyage, pas de section « Workflow d'une tâche » dans son `CLAUDE.md`), le signaler en une ligne et proposer `/setup-worktrees`, sans bloquer la demande.
@@ -63,6 +73,18 @@ explicitement) :
 - Doute : prendre le niveau au-dessus. Si j'ai demandé un modèle ou un effort, l'appliquer tel quel.
 - Un fork (`subagent_type: "fork"`) hérite toujours du modèle de la session : ne pas l'utiliser pour une tâche
   qui relève de `haiku` ou `sonnet`, lancer plutôt un agent frais avec un brief.
+
+**Modèles 3D et rendus visuels : orchestrer, ne pas produire soi-même** (tous projets, jeux Roblox en premier) : quand je
+demande de créer, modifier ou implémenter un modèle 3D (ou un asset dont la réussite se juge à l'œil), sauf si je précise
+que ce n'est pas nécessaire, le thread à qui je parle reste **orchestrateur** et délègue la production à un autre thread
+(`/delegate`, `delegate_task`). Raison : seul, tu juges le travail fini sans le confronter aux références ; en
+superviseur, tu as le recul pour voir que ça ne colle pas.
+- Brief : ce qui est attendu, les références (images copiées dans le brief, et ce qu'il faut retenir de chacune), les
+  critères de réussite visibles. Le délégué rend des captures avant/après sous les mêmes angles, **sans merger** : c'est
+  l'orchestrateur qui valide (le brief l'écrit, même si le projet fait merger ses délégués).
+- Revue : comparer avant/après et références point par point (silhouette, formes secondaires, détails, rendu en jeu),
+  avec un avis franc ; renvoyer au délégué des retours précis et chiffrés quand c'est possible, et itérer jusqu'à
+  ce que ça colle, puis autoriser le merge. Me montrer les captures et cet avis, pas seulement « c'est mergé ».
 
 **Capacité du poste :** au plus 5 stacks Docker de worktree démarrées en même temps ; au-delà le poste sature. Découper les
 lots de délégation en conséquence (`/triage`, `/delegate`).

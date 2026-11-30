@@ -42,7 +42,8 @@ semaine, et crées-en une nouvelle si l'actualité le justifie.
 - Coûts, quotas et conditions d'utilisation
 - Recherche et benchmarks (avec un regard critique)
 - Régulation et impact sur le métier
-- Claude Code : ce qui a changé sur la période (c'est mon outil principal)
+- Claude Code : un ou deux points marquants au plus, ceux qui intéressent aussi les collègues.
+  Le détail (versions, réglages, audit de ma config) est dans la veille dédiée, le skill `veille-claude` : ne le reprends pas ici.
 
 ## Format
 
