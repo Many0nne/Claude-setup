@@ -12,7 +12,7 @@
       "Read(~/.claude/**)"
     ]
   },
-  "model": "opus",
+  "model": "sonnet",
   "hooks": {
     "PreToolUse": [
       {
@@ -83,6 +83,9 @@
     },
     "claude-opus-5-5": {
       "effortLevel": "medium"
+    },
+    "claude-sonnet-5-5": { 
+      "effortLevel": "medium" 
     }
   },
   "awaySummaryEnabled": false,
