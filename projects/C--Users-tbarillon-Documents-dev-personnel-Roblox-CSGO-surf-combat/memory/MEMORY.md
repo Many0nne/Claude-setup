@@ -26,3 +26,5 @@
 - [Rushes verticaux : portrait + viseur](rushes-verticaux-portrait-viseur.md) — TikTok depuis une partie F8 rejouée : écran en portrait le temps du tournage, MatchReplayHud = aim
 - [Caisses à thème](caisses-a-theme.md) — FILM par arme d'abord (#631) ; illustrés / motifs plus tard, reporté
 - [Skins : pas de texture seule](skins-texture-seule-plate.md) — grain uniforme peu contrasté (GALUCHAT) et bois photo (RONCE) rejetés ; motif graphique + contraste net, même en commun
+- [Map surf : courbes et vitesse](map-surf-combat-courbes.md) — #636 : rampes courbes montantes/descendantes, 300 U/S, boosts ; Canyon droit (#634) gardé de côté
+- [Surf : recopier une classique](maps-surf-patterns-classiques.md) — map CS célèbre recopiée depuis ses brushes .bsp (ski_2), pas la collision CS2 (injouable) ni un plan inventé

@@ -1,3 +1,4 @@
 - [POC indexation réseau](poc-indexation-reseau.md) — périmètre, poste, dépôt GitHub, dossier de départ, data/ hors git
 - [Responsable du POC](doc-poc-a-ma-charge.md) — doc à jour d'office, merge de mes PR, issues et corrections sans demander
-- [VM d'indexation](vm-indexation.md) — STN-SRV-APP-02 (Server 2022, 2 vCPU 8 Go), droits AD de l'utilisateur, plan de mise en place
+- [Swiftask et MCP](swiftask-mcp.md) — Swiftask web retenu, --mcp-seul prêt, exposition en attente DSI ; proposer la voie simple d'abord
+- [VM d'indexation](vm-indexation.md) — STN-SRV-APP-02 en attente ; POC installé sur POSTE18 (SSH par mot de passe, S4U refusé), droits AD de l'utilisateur

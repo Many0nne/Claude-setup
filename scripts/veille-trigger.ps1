@@ -12,7 +12,7 @@ function Write-TriggerLog([string]$msg) {
     Add-Content -Path $log -Value ("{0} {1}" -f (Get-Date -Format 'yyyy-MM-dd HH:mm'), $msg)
 }
 
-foreach ($name in 'veille-ia', 'veille-claude') {
+foreach ($name in 'veille-ia', 'veille-claude', 'revue-usage') {
     $dir = Join-Path $root $name
     $urlFile = Join-Path $dir 'webhook-url.txt'
     $marker = Join-Path $dir 'triggered.txt'

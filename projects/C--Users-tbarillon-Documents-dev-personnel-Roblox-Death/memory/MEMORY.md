@@ -1,0 +1,1 @@
+- [Studio réduit : captures blanches](studio-minimise-rendu-blanc.md) — restaurer la fenêtre sans focus (ShowWindow 4) avant de chercher un bug de rendu
